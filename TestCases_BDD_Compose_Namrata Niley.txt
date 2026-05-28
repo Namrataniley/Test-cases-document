@@ -1,0 +1,86 @@
+
+Feature: Gmail Compose and Send Email
+  As a user
+  I want to compose and send an email
+  So that I can successfully deliver a message with subject "Incubyte" and body "QA test for Incubyte"
+
+
+Scenario: Successfully send an email with valid subject and body
+    Given I am logged into Gmail
+    When I click on "Compose"
+    And I enter a valid recipient email address
+    And I enter the subject "Incubyte"
+    And I enter the body "QA test for Incubyte"
+    And I click on "Send"
+    Then the email should be sent successfully
+    And the email should appear in the "Sent" folder
+
+  Scenario: Verify sent email content is correct
+    Given I have sent an email
+    When I open the email from the "Sent" folder
+    Then the subject should be "Incubyte"
+    And the body should be "QA test for Incubyte"
+
+  Scenario: Auto-save draft before sending
+    Given I am composing an email
+    When I enter the subject "Incubyte" and body "QA test for Incubyte"
+    And I wait without sending
+    Then the email should be saved as a draft
+
+  Scenario: Send email to multiple recipients
+    Given I am composing an email
+    When I add multiple valid recipient email addresses
+    And I enter the subject "Incubyte"
+    And I enter the body "QA test for Incubyte"
+    And I click "Send"
+    Then the email should be delivered to all recipients
+
+
+Scenario: Attempt to send email without recipient
+    Given I am composing an email
+    When I enter the subject "Incubyte"
+    And I enter the body "QA test for Incubyte"
+    And I click "Send"
+    Then I should see an error message "Please specify at least one recipient"
+
+  Scenario: Attempt to send email with invalid email address
+    Given I am composing an email
+    When I enter an invalid email address "abc@"
+    And I enter the subject "Incubyte"
+    And I enter the body "QA test for Incubyte"
+    And I click "Send"
+    Then I should see a validation error for invalid email
+
+  Scenario: Send email with empty subject
+    Given I am composing an email
+    When I enter a valid recipient email address
+    And I leave the subject empty
+    And I enter the body "QA test for Incubyte"
+    And I click "Send"
+    Then I should see a warning for empty subject or the email should be sent with "(No Subject)"
+
+ Scenario: Send email with empty body
+   Given I am composing an email
+   When Given I am composing an email
+   When I enter a valid recipient email address
+   And I enter the subject "Incubyte"
+   And I leave the body empty
+   And I click "Send"
+   Then the email sent successfully with empty body
+
+  Scenario: Send email while internet is disconnected
+    Given I am composing an email with valid details
+    And my internet connection is disconnected
+    When I click "Send"
+    Then the email should not be sent
+    And an appropriate error or retry mechanism should be shown
+ 
+ Scenario: Send email to restricted/blocked account
+    Given I am composing an email
+    When I enter an restricted/blocked email address "xyz@"
+    And I enter the subject "Incubyte"
+    And I enter the body "QA test for Incubyte"
+    And I click "Send"
+    Then Email should not sent to restricted/blocked account
+
+
